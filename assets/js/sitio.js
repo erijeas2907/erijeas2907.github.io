@@ -245,6 +245,7 @@
   if (!form) return;
   var tf = lee(form), ok = document.getElementById('publicar-ok');
   if (/[?&]enviado=1\b/.test(location.search) && ok) {
+    var oa = ok.querySelector('.ok-acomp'); if (oa && /[?&]acomp=1\b/.test(location.search)) oa.hidden = false;
     form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     return;
@@ -288,6 +289,8 @@
     reg.addEventListener('change', syncReg); syncReg();
   }
   if (acomp && /[?&]registro=1\b/.test(location.search)) acomp.checked = true;
+  var info = document.getElementById('acomp-info');
+  if (acomp && info) { var syncA = function () { info.hidden = !acomp.checked; }; acomp.addEventListener('change', syncA); syncA(); }
   var foto = document.getElementById('f-foto');
   if (foto) foto.addEventListener('change', function () {
     var prev = form.querySelector('.foto-prev'), txt = form.querySelector('.foto-btn-txt'), f = foto.files && foto.files[0];
@@ -306,6 +309,11 @@
     if (res) res.textContent = '';
     var subj = form.querySelector('input[name="_subject"]'), des = document.getElementById('f-desarrollo'), nom = document.getElementById('f-nombre');
     if (subj) subj.value = tf.subject + ': ' + des.value.trim() + ' — ' + nom.value.trim();
+    if (acomp && acomp.checked) {
+      var ar = form.querySelector('input[name="_autoresponse"]'), nx = form.querySelector('input[name="_next"]');
+      if (ar && tf.autoresp_acomp && ar.value.indexOf(tf.autoresp_acomp) < 0) ar.value += tf.autoresp_acomp;
+      if (nx && !/[?&]acomp=1\b/.test(nx.value)) nx.value += '&acomp=1';
+    }
     var btn = form.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; btn.querySelector('.btn-txt').textContent = tf.enviando; }
     form.submit();

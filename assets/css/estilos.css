@@ -338,6 +338,21 @@ a.sol-reg:hover{border-color:rgba(92,207,217,.7)}
 .campo select option{background:#0C1218;color:#E8EDF2}
 .reg-num[hidden]{display:none}
 .campo-check .ayuda{padding-left:34px}
+.nw{white-space:nowrap}
+.acomp-info{margin-left:34px;padding:16px 18px;border-radius:12px;border:1px solid rgba(92,207,217,.22);background:rgba(7,10,14,.55);display:flex;flex-direction:column;gap:12px;animation:aparece .45s cubic-bezier(.2,.7,.2,1) both}
+.acomp-info[hidden]{display:none}
+.acomp-info ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.acomp-info li{display:flex;gap:12px;align-items:flex-start}
+.acomp-info .an{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px 'Space Grotesk',sans-serif;color:#031317;background:linear-gradient(135deg,#2BB5C2,#7FE3EA);margin-top:1px}
+.acomp-info li div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.acomp-info li b{font-size:14.5px;font-weight:600;color:#F2F6F9}
+.acomp-info li span:not(.an){font-size:14px;line-height:1.5;color:var(--suave)}
+.acomp-nota{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--tenue);padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.acomp-nota .escudo{width:16px;height:16px;color:var(--acento);margin-top:1px}
+.ok-acomp{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:#CFEFF2;padding:12px 14px;border-radius:12px;background:rgba(92,207,217,.08);border:1px solid rgba(92,207,217,.25)}
+.ok-acomp[hidden]{display:none}
+.ok-acomp .escudo{width:20px;height:20px;color:var(--acento2);margin-top:2px}
+@media (max-width:520px){.acomp-info{margin-left:0}}
 .pub-gana span a{white-space:nowrap}
 /* página */
 .prot-hero{padding-bottom:clamp(40px,6vw,64px) !important}
