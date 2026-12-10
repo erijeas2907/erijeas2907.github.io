@@ -6,4 +6,6 @@
 <url><loc>https://aedif.pages.dev/en/publish/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/publicar/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/publish/"/></url>
 <url><loc>https://aedif.pages.dev/proteger/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/proteger/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/protect/"/></url>
 <url><loc>https://aedif.pages.dev/en/protect/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/proteger/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/protect/"/></url>
+<url><loc>https://aedif.pages.dev/proteger/formulario/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/proteger/formulario/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/protect/form/"/></url>
+<url><loc>https://aedif.pages.dev/en/protect/form/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/proteger/formulario/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/protect/form/"/></url>
 </urlset>

@@ -319,3 +319,152 @@
     form.submit();
   });
 })();
+
+/* Formulario F-DDA-02 guiado */
+(function () {
+  'use strict';
+  var form = document.getElementById('fdda');
+  if (!form) return;
+  var KEY = 'aedif-fdda02-v1', t = {};
+  try { t = JSON.parse(form.getAttribute('data-t') || '{}'); } catch (e) {}
+  var autores = 1, timer = null;
+  var esc = window.CSS && CSS.escape ? CSS.escape : function (s) { return String(s).replace(/["\\]/g, '\\$&'); };
+  function inputs(name) { return form.querySelectorAll('input[name="' + esc(name) + '"]'); }
+  function cumple(cond) {
+    var i = cond.indexOf('='), k = cond.slice(0, i), v = cond.slice(i + 1);
+    var r = form.querySelector('input[name="' + esc(k) + '"][value="' + esc(v) + '"]:checked');
+    if (r) return true;
+    var tx = form.querySelector('input[name="' + esc(k) + '"]:not([type=radio]):not([type=checkbox])');
+    return !!(tx && tx.value === v);
+  }
+  function aplicar() {
+    form.querySelectorAll('[data-autor]').forEach(function (a) { a.hidden = +a.getAttribute('data-autor') > autores; });
+    form.querySelectorAll('[data-show]').forEach(function (el) { el.hidden = !cumple(el.getAttribute('data-show')); });
+    var ag = form.querySelector('[data-agregar]');
+    if (ag) { ag.hidden = autores >= 3; ag.textContent = (ag.getAttribute('data-tpl') || '').replace('{n}', autores + 1); }
+  }
+  function visible(el) { return !el.closest('[hidden]'); }
+  function lleno(ff) {
+    var c = ff.querySelectorAll('input');
+    for (var i = 0; i < c.length; i++) {
+      if ((c[i].type === 'radio' || c[i].type === 'checkbox') ? c[i].checked : c[i].value.trim()) return true;
+    }
+    return false;
+  }
+  function progreso() {
+    var tot = 0, ok = 0;
+    form.querySelectorAll('[data-sec]').forEach(function (sec) {
+      var n = 0, f = 0;
+      sec.querySelectorAll('.ff:not([data-opc])').forEach(function (ff) { if (!visible(ff)) return; n++; if (lleno(ff)) f++; });
+      tot += n; ok += f;
+      var p = sec.querySelector('[data-prog]'); if (p) { p.textContent = f + '/' + n; p.hidden = n === 0; }
+      sec.classList.toggle('completa', n > 0 && f === n);
+      var li = document.querySelector('[data-ind="' + sec.id + '"]');
+      if (li) { li.querySelector('.ind-p').textContent = n ? f + '/' + n : ''; li.classList.toggle('completa', n > 0 && f === n); }
+    });
+    var pct = tot ? Math.round(ok * 100 / tot) : 0;
+    var b = document.querySelector('.fd-barra'); if (b) { b.setAttribute('aria-valuenow', pct); b.firstElementChild.style.width = pct + '%'; }
+    var pc = document.querySelector('[data-pct]'); if (pc) pc.textContent = pct + '%';
+  }
+  function leer() {
+    var d = { __autores: autores };
+    form.querySelectorAll('input[name]').forEach(function (i) {
+      if (i.type === 'radio') { if (i.checked) d[i.name] = i.value; }
+      else if (i.type === 'checkbox') { if (i.checked) (d[i.name] = d[i.name] || []).push(i.value); }
+      else if (i.value) d[i.name] = i.value;
+    });
+    return d;
+  }
+  function guardar() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(leer())); var g = document.querySelector('[data-guardado]'); if (g) g.textContent = t.guardado || ''; } catch (e) {}
+    }, 300);
+  }
+  function cargar() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object') return;
+    autores = Math.min(3, Math.max(1, +d.__autores || 1));
+    form.querySelectorAll('input[name]').forEach(function (i) {
+      var v = d[i.name]; if (v == null) return;
+      if (i.type === 'radio') i.checked = v === i.value;
+      else if (i.type === 'checkbox') i.checked = Array.isArray(v) && v.indexOf(i.value) >= 0;
+      else i.value = String(v);
+    });
+  }
+  function refrescar() { aplicar(); progreso(); guardar(); }
+  form.addEventListener('input', refrescar);
+  form.addEventListener('change', refrescar);
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !form.contains(b)) return;
+    if (b.hasAttribute('data-agregar')) { autores = Math.min(3, autores + 1); refrescar(); var nv = form.querySelector('[data-autor="' + autores + '"] input'); if (nv) nv.focus(); }
+    else if (b.hasAttribute('data-quitar')) {
+      var n = +b.getAttribute('data-quitar');
+      for (var k = n; k <= 3; k++) {
+        var src = form.querySelector('[data-autor="' + (k + 1) + '"]'), dst = form.querySelector('[data-autor="' + k + '"]');
+        dst.querySelectorAll('input[name]').forEach(function (i) {
+          var nm = i.name.replace(/^a\d/, 'a' + (k + 1)), o = src ? src.querySelector('input[name="' + esc(nm) + '"]' + (i.type === 'radio' || i.type === 'checkbox' ? '[value="' + esc(i.value) + '"]' : '')) : null;
+          if (i.type === 'radio' || i.type === 'checkbox') i.checked = !!(o && o.checked); else i.value = o ? o.value : '';
+        });
+      }
+      autores = Math.max(1, autores - 1); refrescar();
+    }
+    else if (b.hasAttribute('data-copiar')) {
+      ['nombre', 'sexo', 'doc', 'num', 'fnac', 'pais', 'fdef', 'dom', 'dir', 'dist', 'prov', 'dep', 'tel'].forEach(function (s) {
+        var a = inputs('a1_' + s), p = inputs('p_' + s);
+        if (!a.length || !p.length) return;
+        if (a[0].type === 'radio') { var sel = form.querySelector('input[name="a1_' + s + '"]:checked'); p.forEach(function (x) { x.checked = !!sel && x.value === sel.value; }); }
+        else p[0].value = a[0].value;
+      });
+      refrescar();
+    }
+  });
+  var borrar = document.querySelector('[data-borrar]'), bt = null;
+  if (borrar) borrar.addEventListener('click', function () {
+    if (!borrar.classList.contains('confirmar')) {
+      borrar.classList.add('confirmar'); borrar.textContent = t.borrar2 || '';
+      clearTimeout(bt); bt = setTimeout(function () { borrar.classList.remove('confirmar'); borrar.textContent = t.borrar || ''; }, 4000);
+      return;
+    }
+    clearTimeout(bt); borrar.classList.remove('confirmar'); borrar.textContent = t.borrar || '';
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form.reset(); autores = 1; aplicar(); progreso();
+    var g = document.querySelector('[data-guardado]'); if (g) g.textContent = '';
+  });
+  function fecha(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : v; }
+  function valorDe(ff) {
+    var c = ff.querySelectorAll('input'), out = [];
+    c.forEach(function (i) {
+      if (i.type === 'radio' || i.type === 'checkbox') { if (i.checked) out.push(i.value); }
+      else if (i.value.trim()) out.push(i.type === 'date' ? fecha(i.value) : i.value.trim());
+    });
+    return out.join('; ');
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function construirBorrador() {
+    var B = document.getElementById('borrador'); if (!B) return null;
+    B.replaceChildren();
+    B.appendChild(el('h1', null, t.b_tit)); B.appendChild(el('p', 'b-sub', t.b_sub));
+    B.appendChild(el('p', 'b-fecha', (t.b_fecha || '') + ' ' + new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'es-PE')));
+    form.querySelectorAll('[data-sec]').forEach(function (sec) {
+      var s = el('section', 'b-sec'); s.appendChild(el('h2', null, sec.getAttribute('data-titulo')));
+      var tb = el('table'), cur = null;
+      sec.querySelectorAll('.ff, .autor').forEach(function (n) {
+        if (!visible(n)) return;
+        if (n.classList.contains('autor')) { var tr0 = el('tr', 'b-grupo'); var th0 = el('th', null, n.getAttribute('data-titulo')); th0.colSpan = 2; tr0.appendChild(th0); tb.appendChild(tr0); return; }
+        var tr = el('tr'), v = valorDe(n);
+        tr.appendChild(el('th', null, n.getAttribute('data-l')));
+        tr.appendChild(el('td', v ? null : 'b-vacio', v || t.b_vacio));
+        tb.appendChild(tr);
+      });
+      s.appendChild(tb); B.appendChild(s);
+    });
+    return B;
+  }
+  window.__fddaBorrador = construirBorrador;
+  var bb = document.querySelector('[data-borrador]');
+  if (bb) bb.addEventListener('click', function () { if (construirBorrador()) window.print(); });
+  window.addEventListener('beforeprint', construirBorrador);
+  cargar(); aplicar(); progreso();
+})();
