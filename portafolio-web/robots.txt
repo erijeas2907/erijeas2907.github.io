@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://erijeas2907.github.io/sitemap.xml
