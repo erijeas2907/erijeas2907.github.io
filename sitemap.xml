@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://aedif.pages.dev/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/"/></url>
 <url><loc>https://aedif.pages.dev/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/"/></url>
+<url><loc>https://aedif.pages.dev/publicar/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/publicar/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/publish/"/></url>
+<url><loc>https://aedif.pages.dev/en/publish/</loc><xhtml:link rel="alternate" hreflang="es" href="https://aedif.pages.dev/publicar/"/><xhtml:link rel="alternate" hreflang="en" href="https://aedif.pages.dev/en/publish/"/></url>
 </urlset>
