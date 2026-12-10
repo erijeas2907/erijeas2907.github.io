@@ -331,6 +331,9 @@
   var esc = window.CSS && CSS.escape ? CSS.escape : function (s) { return String(s).replace(/["\\]/g, '\\$&'); };
   function inputs(name) { return form.querySelectorAll('input[name="' + esc(name) + '"]'); }
   function cumple(cond) {
+    if (cond.indexOf('&') >= 0) return cond.split('&').every(cumple);
+    var ne = cond.indexOf('!=');
+    if (ne > 0) return !cumple(cond.slice(0, ne) + '=' + cond.slice(ne + 2));
     var i = cond.indexOf('='), k = cond.slice(0, i), v = cond.slice(i + 1);
     var r = form.querySelector('input[name="' + esc(k) + '"][value="' + esc(v) + '"]:checked');
     if (r) return true;
