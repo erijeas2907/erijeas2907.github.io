@@ -435,39 +435,80 @@
     form.reset(); autores = 1; aplicar(); progreso();
     var g = document.querySelector('[data-guardado]'); if (g) g.textContent = '';
   });
-  function fecha(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : v; }
-  function valorDe(ff) {
-    var c = ff.querySelectorAll('input'), out = [];
-    c.forEach(function (i) {
-      if (i.type === 'radio' || i.type === 'checkbox') { if (i.checked) out.push(i.value); }
-      else if (i.value.trim()) out.push(i.type === 'date' ? fecha(i.value) : i.value.trim());
-    });
-    return out.join('; ');
+  /* Formato oficial lleno: escribe cada dato sobre el PDF oficial F-DDA-02/03 (pdf-lib, en el navegador) */
+  var mapa = [];
+  try { mapa = JSON.parse((document.getElementById('fdda-mapa') || {}).textContent || '[]'); } catch (e) { mapa = []; }
+  var PDF_H = 842.04;
+  function val(id) {
+    var ins = inputs(id); if (!ins.length || !visible(ins[0])) return '';
+    if (ins[0].type === 'radio' || ins[0].type === 'checkbox') { var c = form.querySelector('input[name="' + esc(id) + '"]:checked'); return c ? c.value : ''; }
+    return ins[0].value.trim();
   }
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function construirBorrador() {
-    var B = document.getElementById('borrador'); if (!B) return null;
-    B.replaceChildren();
-    B.appendChild(el('h1', null, t.b_tit)); B.appendChild(el('p', 'b-sub', t.b_sub));
-    B.appendChild(el('p', 'b-fecha', (t.b_fecha || '') + ' ' + new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'es-PE')));
-    form.querySelectorAll('[data-sec]').forEach(function (sec) {
-      var s = el('section', 'b-sec'); s.appendChild(el('h2', null, sec.getAttribute('data-titulo')));
-      var tb = el('table'), cur = null;
-      sec.querySelectorAll('.ff, .autor').forEach(function (n) {
-        if (!visible(n)) return;
-        if (n.classList.contains('autor')) { var tr0 = el('tr', 'b-grupo'); var th0 = el('th', null, n.getAttribute('data-titulo')); th0.colSpan = 2; tr0.appendChild(th0); tb.appendChild(tr0); return; }
-        var tr = el('tr'), v = valorDe(n);
-        tr.appendChild(el('th', null, n.getAttribute('data-l')));
-        tr.appendChild(el('td', v ? null : 'b-vacio', v || t.b_vacio));
-        tb.appendChild(tr);
-      });
-      s.appendChild(tb); B.appendChild(s);
-    });
-    return B;
+  function cargarLib(src) {
+    if (window.PDFLib) return Promise.resolve();
+    return new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
   }
-  window.__fddaBorrador = construirBorrador;
-  var bb = document.querySelector('[data-borrador]');
-  if (bb) bb.addEventListener('click', function () { if (construirBorrador()) window.print(); });
-  window.addEventListener('beforeprint', construirBorrador);
+  function fechaPartes(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? [m[3], m[2], m[1]] : null; }
+  async function construirPDF() {
+    await cargarLib(form.getAttribute('data-pdflib'));
+    var L = window.PDFLib;
+    var bytes = await fetch(form.getAttribute('data-pdf')).then(function (r) { if (!r.ok) throw new Error('pdf'); return r.arrayBuffer(); });
+    var doc = await L.PDFDocument.load(bytes);
+    var font = await doc.embedFont(L.StandardFonts.Helvetica);
+    var negrita = await doc.embedFont(L.StandardFonts.HelveticaBold);
+    var negro = L.rgb(0.05, 0.05, 0.1), pages = doc.getPages();
+    function limpio(t) {
+      var o = '';
+      for (var i = 0; i < t.length; i++) { var ch = t[i]; try { font.encodeText(ch); o += ch; } catch (e) { o += '?'; } }
+      return o;
+    }
+    function texto(pg, t, b, centro) {
+      t = limpio(String(t)); if (!t) return;
+      var x0 = b[0], top = b[1], x1 = b[2], bot = b[3], w = x1 - x0 - 8, h = bot - top, size = Math.min(9, h * 0.68);
+      while (size > 5.5 && font.widthOfTextAtSize(t, size) > w) size -= 0.25;
+      while (t.length > 1 && font.widthOfTextAtSize(t, size) > w) t = t.slice(0, -2) + '…';
+      var tw = font.widthOfTextAtSize(t, size);
+      var x = centro ? x0 + (x1 - x0 - tw) / 2 : x0 + 4;
+      var y = PDF_H - bot + (h - size * 0.72) / 2;
+      pg.drawText(t, { x: x, y: y, size: size, font: font, color: negro });
+    }
+    mapa.forEach(function (m) {
+      var pg = pages[m.p]; if (!pg) return;
+      if (m.if && val(m.if[0]) !== m.if[1]) return;
+      if (m.k === 'f') { texto(pg, m.txt, m.b); return; }
+      var v = val(m.id); if (!v) return;
+      if (m.k === 'x') {
+        if (v !== m.v) return;
+        var bx = m.b, hx = bx[3] - bx[1], sx = Math.min(10, hx * 0.92), wx = negrita.widthOfTextAtSize('X', sx);
+        pg.drawText('X', { x: bx[0] + (bx[2] - bx[0] - wx) / 2, y: PDF_H - bx[3] + (hx - sx * 0.72) / 2, size: sx, font: negrita, color: negro });
+        return;
+      }
+      if (m.k === 'd' || m.k === 'd3') {
+        var f = fechaPartes(v); if (!f) return;
+        if (m.k === 'd') { texto(pg, f.join('/'), m.b); return; }
+        var b = m.b, c = m.c;
+        texto(pg, f[0], [b[0], b[1], c[0], b[3]], true);
+        texto(pg, f[1], [c[1], b[1], c[2], b[3]], true);
+        texto(pg, f[2], [c[3], b[1], b[2], b[3]], true);
+        return;
+      }
+      texto(pg, (m.pre || '') + v, m.b);
+    });
+    return await doc.save();
+  }
+  window.__fddaPDF = construirPDF;
+  var bb = document.querySelector('[data-borrador]'), bbTxt = bb ? bb.textContent : '';
+  if (bb) bb.addEventListener('click', async function () {
+    var err = document.querySelector('[data-pdf-error]'); if (err) err.textContent = '';
+    bb.disabled = true; bb.textContent = t.generando || bbTxt;
+    try {
+      var out = await construirPDF();
+      var url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
+      var a = document.createElement('a'); a.href = url; a.download = t.archivo || 'F-DDA-02-03.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    } catch (e) { if (err) err.textContent = t.error_pdf || ''; }
+    bb.disabled = false; bb.textContent = bbTxt;
+  });
   cargar(); aplicar(); progreso();
 })();

@@ -509,23 +509,5 @@ section.fd-cuerpo{padding:clamp(24px,4vw,40px) 0 clamp(72px,10vw,112px)}
 .fd-acomp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:16px;border:1px solid rgba(92,207,217,.3);background:radial-gradient(500px 200px at 0% 0%,rgba(92,207,217,.12),transparent 70%)}
 .fd-acomp p{font:600 16px Inter,sans-serif;color:#F2F6F9}
 .fd-fuentes{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-#borrador{display:none}
-@media print{
-  @page{margin:14mm}
-  :root{color-scheme:light}
-  html,body{background:#fff !important;color:#111 !important}
-  #borrador section{padding:0 !important}
-  body::before,body::after{display:none !important}
-  body>*:not(#borrador){display:none !important}
-  #borrador{display:block !important;font:10.5pt/1.4 Inter,Arial,sans-serif;color:#111}
-  #borrador h1{font:700 15pt 'Space Grotesk',Arial,sans-serif;color:#111;margin:0 0 4pt}
-  #borrador .b-sub,#borrador .b-fecha{margin:0 0 3pt;font-size:9pt;color:#444}
-  #borrador .b-sec{margin-top:12pt;break-inside:auto}
-  #borrador h2{font:700 11pt 'Space Grotesk',Arial,sans-serif;color:#111;margin:0 0 4pt;padding-bottom:3pt;border-bottom:1.5pt solid #2BB5C2;break-after:avoid}
-  #borrador table{width:100%;border-collapse:collapse}
-  #borrador th,#borrador td{text-align:left;vertical-align:top;padding:4pt 6pt;border-bottom:.6pt solid #ccc;font-size:9.5pt}
-  #borrador th{width:42%;font-weight:600;color:#333}
-  #borrador tr{break-inside:avoid}
-  #borrador .b-grupo th{background:#EEF8F9;color:#0E5E66;width:auto}
-  #borrador .b-vacio{color:#aaa}
-}
+.fd-error{font-size:12.5px;line-height:1.45;color:#F48C8C}.fd-error:empty{display:none}
+.fd-btn:disabled{opacity:.7;cursor:progress}
