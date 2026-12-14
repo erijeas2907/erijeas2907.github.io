@@ -558,6 +558,5 @@ section#explora{padding-top:clamp(40px,6vw,64px)}
 .cur-aside .acomp-lista li div>span{font-size:14px;line-height:1.5;color:var(--suave)}
 .cur-como{display:flex;flex-direction:column;gap:14px}
 .cur-como:hover{transform:none !important}
-.cur-fuentes{display:flex;flex-direction:column;gap:6px}
-.cur-fuentes .prot-fuentes li{padding:8px 4px}
-.cur-fuentes .prot-fuentes a{font-size:13.5px}
+.cur-aporta a{color:var(--acento2);text-decoration:underline;text-decoration-color:rgba(92,207,217,.4);text-underline-offset:3px}
+.cur-aporta a:hover{text-decoration-color:var(--acento2)}
