@@ -604,3 +604,44 @@
       lista.forEach(function (c) { caja.appendChild(ficha(c)); });
     });
 })();
+
+/* Video de la portada: en silencio mientras se ve; con sonido al pedirlo */
+(function () {
+  'use strict';
+  var v = document.getElementById('vid-portada');
+  if (!v) return;
+  var marco = document.getElementById('vid-marco'), bs = marco.querySelector('.vid-sonido'), bf = marco.querySelector('.vid-full'), bp = marco.querySelector('.vid-play');
+  var lab = bs.querySelector('span');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible = false;
+  function jugar() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function modo(sonido) {
+    marco.classList.toggle('con-sonido', sonido);
+    bs.setAttribute('aria-pressed', sonido ? 'true' : 'false');
+    lab.textContent = sonido ? bs.dataset.on : bs.dataset.off;
+    v.muted = !sonido; v.loop = !sonido; v.controls = sonido;
+  }
+  function conSonido() {
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    modo(true); v.currentTime = 0; jugar(); marco.classList.add('activo');
+  }
+  function vistaPrevia() { modo(false); if (!reduce && visible) jugar(); else v.pause(); }
+  bs.addEventListener('click', function () { if (v.muted) conSonido(); else vistaPrevia(); });
+  bp.addEventListener('click', conSonido);
+  v.addEventListener('click', function () { if (v.muted) conSonido(); });
+  v.addEventListener('ended', function () { vistaPrevia(); v.currentTime = 0; });
+  bf.addEventListener('click', function () {
+    if (v.muted) conSonido();
+    if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+  if (reduce) { marco.classList.add('quieto'); return; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        visible = e.isIntersecting;
+        if (visible) { if (v.muted || marco.classList.contains('activo')) jugar(); } else v.pause();
+      });
+    }, { threshold: 0.35 }).observe(v);
+  } else { visible = true; jugar(); }
+})();
