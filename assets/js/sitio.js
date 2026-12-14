@@ -542,6 +542,10 @@
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }
   window.addEventListener('hashchange', function () { ir(true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1 && a.getAttribute('href') === location.hash) { e.preventDefault(); ir(true); }
+  });
   ir(!!location.hash);
 })();
 
