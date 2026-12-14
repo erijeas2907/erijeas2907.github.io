@@ -1,3 +1,4 @@
+window.AEDIF_BOT_CFG = {"bot": {"es": {"titulo": "Asistente AEDIF", "estado": "Responde al instante", "lanzador": "Abrir el asistente", "burbuja": "¿Te ayudo a encontrar lo que buscas?", "hola": "¡Hola! Soy el asistente de AEDIF. Te cuento sobre nuestras herramientas, servicios, soluciones y cursos, o te ayudo a escribirnos. ¿Qué te interesa?", "menu": [["VAADE", "vaade"], ["KREKT", "krekt"], ["Servicios", "servicios"], ["Soluciones innovadoras", "soluciones"], ["Cursos", "cursos"], ["Proteger mi desarrollo", "indecopi"], ["Pedir una propuesta", "contacto"]], "placeholder": "Escribe tu pregunta…", "enviar": "Enviar", "reiniciar": "Reiniciar", "agrandar": "Agrandar", "minimizar": "Minimizar", "cerrar": "Cerrar", "nota": "Asistente automático. Para algo puntual, déjanos tu mensaje.", "otra": "¿Algo más? Elige un tema o escríbeme.", "no_se": "No tengo esa respuesta todavía. Puedo ayudarte con VAADE, KREKT, nuestros servicios, Soluciones innovadoras o Cursos. Si prefieres, déjanos tu mensaje y te respondemos.", "form_t": "Déjanos tu mensaje y te respondemos por correo.", "f_nombre": "Nombre", "f_email": "Correo", "f_msj": "¿En qué te podemos ayudar?", "f_enviar": "Enviar mensaje", "f_cancelar": "Cancelar", "f_err": "Completa tu nombre, un correo válido y tu mensaje.", "f_asunto": "Consulta desde el asistente AEDIF", "f_ok": "¡Gracias! Recibimos tu mensaje y te responderemos al correo que dejaste.", "temas": "Temas consultados", "intenciones": [{"id": "saludo", "k": ["hola", "buenas", "buen dia", "buenos dias", "buenas tardes", "buenas noches", "que tal", "hey"], "r": "¡Hola! ¿Sobre qué quieres saber?", "menu": true}, {"id": "vaade", "k": ["vaade", "visor", "federad", "viewer", "aps", "autodesk platform", "forma", "navisworks", "visualizar", "comparar versiones", "curva s", "4d"], "r": "**VAADE** es nuestro visor web de modelos federados, construido sobre Autodesk Platform Services. Reúne en un solo lugar la revisión (filtros, sectores, comparación de versiones), la coordinación (interferencias con matriz por especialidad), la calidad (auditor de diseño, LOD, parámetros) y el seguimiento (cronograma 4D, curva S e incidencias con Autodesk Forma).", "a": [["Ver VAADE", "#herramientas"], ["Pedir una demo", "form:Quiero una demostración de VAADE."]]}, {"id": "krekt", "k": ["krekt", "auditor", "auditoria", "revit", "checkset", "parametro", "calidad del modelo", "add-in", "complemento", "inventario", "forense", "dwg"], "r": "**KREKT** es nuestro auditor de calidad de modelos para Revit. Revisa el cumplimiento de los requisitos BIM con sus módulos Checkset, Forense DWG, Parámetros e Inventarios, y entrega los resultados en tableros HTML interactivos: una versión ejecutiva y otra para el contratista.", "a": [["Ver KREKT", "#herramientas"], ["Pedir una demo", "form:Quiero una demostración de KREKT."]]}, {"id": "servicios", "k": ["servicio", "consultor", "ofrecen", "que hacen", "a que se dedican", "ayudan", "asesor"], "r": "Trabajamos en cuatro frentes: **Gestión BIM** (requisitos, BEP y control de entregables según NTP-ISO 19650), **Calidad y auditoría de modelos**, **Gestión de proyectos y contratos NEC** (NEC3 y NEC4, alertas tempranas, 4D y 5D) y **Capacitación**.", "a": [["Ver servicios", "#servicios"], ["Pedir una propuesta", "form"]]}, {"id": "gestion", "k": ["bep", "eir", "oir", "air", "pir", "requisito", "iso 19650", "19650", "ntp", "entregable", "plan de ejecucion", "terminos de referencia", "tdr", "bases", "lod", "loin"], "r": "En **Gestión BIM** definimos qué información se pide, cómo se entrega y cómo se acepta: requisitos BIM para términos de referencia y bases, Plan de Ejecución BIM (BEP) con matriz de responsabilidades y control de entregables según la NTP-ISO 19650.", "a": [["Ver servicios", "#servicios"], ["Consultar mi caso", "form:Quiero apoyo con la gestión BIM de mi proyecto."]]}, {"id": "nec", "k": ["nec", "ecc", "psc", "contrato", "alerta temprana", "evento compensable", "early warning", "compensation event"], "r": "Administramos contratos **NEC3 y NEC4** (ECC y PSC): alertas tempranas, eventos compensables, planificación 4D, control 5D y tableros de avance con datos del modelo. El fundador está certificado en NEC3 y NEC4 por UKDT (Reino Unido).", "a": [["Ver servicios", "#servicios"], ["Consultar mi contrato", "form:Quiero apoyo con un contrato NEC."]]}, {"id": "4d5d", "k": ["5d", "metrado", "costo", "presupuesto", "cronograma", "planificacion", "avance", "valorizacion"], "r": "Conectamos el modelo con el plazo y el costo: **planificación 4D, control 5D** y tableros de avance con datos del modelo. También lo enseñamos en nuestras capacitaciones.", "a": [["Ver servicios", "#servicios"], ["Consultar", "form:Quiero información sobre 4D y 5D."]]}, {"id": "capacitacion", "k": ["capacitacion", "capacitar", "formacion", "taller", "entrenamiento", "equipo", "aprender", "clases", "facility", "fm"], "r": "Formamos equipos que aplican BIM en sus propios proyectos: **BIM 4D y 5D, facility management con BIM, gestión de la información (NTP-ISO 19650)** y programas a medida para entidades y empresas.", "a": [["Ver capacitación", "#servicios"], ["Ver cursos", "#cursos"], ["Pedir un programa", "form:Quiero una capacitación para mi equipo."]]}, {"id": "soluciones", "k": ["solucion", "integracion", "plugin", "plug-in", "script", "dynamo", "pyrevit", "programe", "programa que", "desarrolle", "desarrollo propio", "mi herramienta", "publicar mi", "app"], "r": "En **Soluciones innovadoras** mostramos desarrollos BIM de la comunidad con el nombre de su autor y sus videos. Envías tu propuesta por un formulario, la revisamos y te damos feedback. Además, te acompañamos sin costo a registrar tu desarrollo ante Indecopi.", "a": [["Ver Soluciones", "#soluciones"], ["Publicar mi desarrollo", "p:publicar"]]}, {"id": "cursos", "k": ["curso", "instructor", "enseñar", "ensenar", "dictar", "docente", "vender mi curso", "publicar curso"], "r": "En la pestaña **Cursos** publicamos cursos de BIM y gestión de proyectos creados por profesionales en ejercicio. Si enseñas, puedes proponer el tuyo: lo revisamos, acordamos las condiciones por escrito y lo publicamos con la marca AEDIF. La compra se realiza en una plataforma de pago externa.", "a": [["Ver cursos", "#cursos"], ["Proponer mi curso", "p:cursos"]]}, {"id": "indecopi", "k": ["indecopi", "propiedad intelectual", "derecho de autor", "derechos de autor", "registrar", "registro", "proteger", "patente", "software registrado"], "r": "Tenemos una guía paso a paso para **proteger tu desarrollo ante Indecopi** y un formulario guiado que llena el formato oficial F-DDA-02/03 y lo descarga en PDF, todo en tu navegador.", "a": [["Ver la guía", "p:proteger"], ["Llenar el formulario", "p:formulario"]]}, {"id": "precio", "k": ["precio", "costo", "cuanto", "tarifa", "licencia", "cotiza", "pagar", "plan", "suscripcion"], "r": "VAADE y KREKT se ofrecen **bajo licencia o como parte de nuestros servicios**, y cada servicio se cotiza según el alcance del proyecto. Cuéntanos qué necesitas y te enviamos una propuesta.", "a": [["Pedir una propuesta", "form:Quiero una propuesta para "]]}, {"id": "demo", "k": ["demo", "demostracion", "prueba", "probar", "ver funcionando"], "r": "Con gusto te mostramos **VAADE** y **KREKT** funcionando. Déjanos tus datos y coordinamos la demostración.", "a": [["Pedir una demo", "form:Quiero una demostración de VAADE y KREKT."]]}, {"id": "contacto", "k": ["contacto", "contactar", "correo", "email", "mail", "escribir", "llamar", "telefono", "whatsapp", "hablar con", "propuesta", "reunion", "agendar"], "r": "Déjanos tu mensaje aquí mismo y te respondemos por correo.", "a": [["Escribir mensaje", "form"]]}, {"id": "nosotros", "k": ["quien", "quienes", "experiencia", "fundador", "nosotros", "empresa", "aedif es", "trayectoria", "erick"], "r": "AEDIF nace de la experiencia de su fundador en la gestión BIM de proyectos de infraestructura pública: **12 años** en proyectos de infraestructura, **9** en gestión y coordinación BIM y **6** aplicando BIM en contratos NEC, con certificación NEC3 y NEC4 (UKDT, Reino Unido).", "a": [["Ver Nosotros", "#nosotros"]]}, {"id": "lugar", "k": ["donde", "ubicad", "lima", "peru", "remoto", "presencial", "pais", "ciudad"], "r": "Estamos en **Lima, Perú**, y trabajamos de forma presencial y remota.", "a": [["Escribirnos", "form"]]}, {"id": "gracias", "k": ["gracias", "genial", "perfecto", "excelente", "chao", "adios", "hasta luego"], "r": "¡Gracias a ti! Si necesitas algo más, aquí estaré.", "menu": true}]}, "en": {"titulo": "AEDIF Assistant", "estado": "Instant answers", "lanzador": "Open the assistant", "burbuja": "Can I help you find something?", "hola": "Hi! I'm the AEDIF assistant. I can tell you about our tools, services, solutions and courses, or help you get in touch. What are you interested in?", "menu": [["VAADE", "vaade"], ["KREKT", "krekt"], ["Services", "servicios"], ["Innovative solutions", "soluciones"], ["Courses", "cursos"], ["Protect my work", "indecopi"], ["Request a proposal", "contacto"]], "placeholder": "Type your question…", "enviar": "Send", "reiniciar": "Restart", "agrandar": "Enlarge", "minimizar": "Minimise", "cerrar": "Close", "nota": "Automated assistant. For anything specific, leave us a message.", "otra": "Anything else? Pick a topic or type a question.", "no_se": "I don't have that answer yet. I can help with VAADE, KREKT, our services, Innovative solutions or Courses. Or leave us a message and we'll reply.", "form_t": "Leave us a message and we'll reply by email.", "f_nombre": "Name", "f_email": "Email", "f_msj": "How can we help?", "f_enviar": "Send message", "f_cancelar": "Cancel", "f_err": "Please enter your name, a valid email and your message.", "f_asunto": "Enquiry from the AEDIF assistant", "f_ok": "Thank you! We received your message and will reply to the email you left.", "temas": "Topics viewed", "intenciones": [{"id": "saludo", "k": ["hello", "hi", "hey", "good morning", "good afternoon", "hola"], "r": "Hi! What would you like to know?", "menu": true}, {"id": "vaade", "k": ["vaade", "viewer", "federated", "aps", "autodesk platform", "forma", "navisworks", "compare versions", "s-curve", "4d"], "r": "**VAADE** is our web viewer for federated models, built on Autodesk Platform Services. It brings review (filters, zones, version comparison), coordination (clashes with a discipline matrix), quality (design auditor, LOD, parameters) and tracking (4D schedule, S-curve and issues synced with Autodesk Forma) into one place.", "a": [["See VAADE", "#herramientas"], ["Request a demo", "form:I'd like a demo of VAADE."]]}, {"id": "krekt", "k": ["krekt", "auditor", "audit", "revit", "checkset", "parameter", "model quality", "add-in", "plugin for revit", "inventory", "forensic", "dwg"], "r": "**KREKT** is our model-quality auditor for Revit. It checks compliance with BIM requirements through its Checkset, DWG Forensics, Parameters and Inventories modules, and delivers interactive HTML dashboards: an executive version and one for the contractor.", "a": [["See KREKT", "#herramientas"], ["Request a demo", "form:I'd like a demo of KREKT."]]}, {"id": "servicios", "k": ["service", "consult", "what do you do", "offer", "help with", "advice"], "r": "We work on four fronts: **BIM management** (requirements, BEP and deliverable control under ISO 19650), **Model quality and audits**, **Project and NEC contract management** (NEC3 and NEC4, early warnings, 4D and 5D) and **Training**.", "a": [["See services", "#servicios"], ["Request a proposal", "form"]]}, {"id": "gestion", "k": ["bep", "eir", "oir", "air", "pir", "requirement", "iso 19650", "19650", "deliverable", "execution plan", "terms of reference", "lod", "loin"], "r": "In **BIM management** we define what information is required, how it is delivered and how it is accepted: BIM requirements for terms of reference and tender documents, a BIM Execution Plan (BEP) with a responsibility matrix, and deliverable control under ISO 19650.", "a": [["See services", "#servicios"], ["Ask about my project", "form:I'd like help with BIM management on my project."]]}, {"id": "nec", "k": ["nec", "ecc", "psc", "contract", "early warning", "compensation event"], "r": "We manage **NEC3 and NEC4** contracts (ECC and PSC): early warnings, compensation events, 4D planning, 5D control and progress dashboards fed by the model. Our founder holds NEC3 and NEC4 certification from UKDT (United Kingdom).", "a": [["See services", "#servicios"], ["Ask about my contract", "form:I'd like help with an NEC contract."]]}, {"id": "4d5d", "k": ["5d", "quantity", "cost", "budget", "schedule", "planning", "progress"], "r": "We connect the model with time and cost: **4D planning, 5D control** and progress dashboards fed by the model. We also teach it in our training.", "a": [["See services", "#servicios"], ["Ask us", "form:I'd like information about 4D and 5D."]]}, {"id": "capacitacion", "k": ["training", "train", "workshop", "team", "learn", "classes", "facility", "fm"], "r": "We train teams to apply BIM on their own projects: **4D and 5D BIM, facility management with BIM, information management (ISO 19650)** and tailored programmes for public bodies and companies.", "a": [["See training", "#servicios"], ["See courses", "#cursos"], ["Request a programme", "form:I'd like training for my team."]]}, {"id": "soluciones", "k": ["solution", "integration", "plugin", "plug-in", "script", "dynamo", "pyrevit", "i built", "my tool", "publish my", "app"], "r": "In **Innovative solutions** we showcase BIM developments from the community, with the author's name and videos. You send your proposal through a form, we review it and give you feedback. We also help you register your work with Indecopi, at no cost.", "a": [["See Solutions", "#soluciones"], ["Publish my work", "p:publicar"]]}, {"id": "cursos", "k": ["course", "instructor", "teach", "lecturer", "sell my course", "publish a course"], "r": "The **Courses** tab lists BIM and project management courses created by practising professionals. If you teach, you can propose yours: we review it, agree the terms in writing and publish it under the AEDIF brand. Purchase takes place on an external payment platform.", "a": [["See courses", "#cursos"], ["Propose my course", "p:cursos"]]}, {"id": "indecopi", "k": ["indecopi", "intellectual property", "copyright", "register", "registration", "protect", "patent"], "r": "We have a step-by-step guide to **protect your work with Indecopi**, Peru's IP office, and a guided form that fills in the official F-DDA-02/03 form and downloads it as a PDF, all in your browser.", "a": [["See the guide", "p:proteger"], ["Fill in the form", "p:formulario"]]}, {"id": "precio", "k": ["price", "cost", "how much", "fee", "licence", "license", "quote", "pay", "subscription"], "r": "VAADE and KREKT are available **under licence or as part of our services**, and each service is quoted according to the project's scope. Tell us what you need and we'll send you a proposal.", "a": [["Request a proposal", "form:I'd like a proposal for "]]}, {"id": "demo", "k": ["demo", "demonstration", "trial", "try it", "see it working"], "r": "We'll gladly show you **VAADE** and **KREKT** in action. Leave your details and we'll arrange the demo.", "a": [["Request a demo", "form:I'd like a demo of VAADE and KREKT."]]}, {"id": "contacto", "k": ["contact", "email", "mail", "write", "call", "phone", "whatsapp", "talk to", "proposal", "meeting", "book"], "r": "Leave us a message right here and we'll reply by email.", "a": [["Write a message", "form"]]}, {"id": "nosotros", "k": ["who", "experience", "founder", "about", "company", "background", "erick"], "r": "AEDIF was born from its founder's experience managing BIM on public infrastructure projects: **12 years** in infrastructure projects, **9** in BIM management and coordination and **6** applying BIM under NEC contracts, with NEC3 and NEC4 certification (UKDT, United Kingdom).", "a": [["See About", "#nosotros"]]}, {"id": "lugar", "k": ["where", "located", "lima", "peru", "remote", "on-site", "country", "city"], "r": "We are based in **Lima, Peru**, and work both on-site and remotely.", "a": [["Write to us", "form"]]}, {"id": "gracias", "k": ["thanks", "thank you", "great", "perfect", "bye", "goodbye"], "r": "Thank you! If you need anything else, I'm here.", "menu": true}]}}, "rutas": {"es": {"home": "", "publicar": "publicar/", "cursos": "cursos/", "proteger": "proteger/", "formulario": "proteger/formulario/"}, "en": {"home": "en/", "publicar": "en/publish/", "cursos": "en/courses/", "proteger": "en/protect/", "formulario": "en/protect/form/"}}, "form": "https://formsubmit.co/jeashon29_07@hotmail.com", "base": "https://aedif.pages.dev/", "marca": "<svg class=\"marca-ico\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 26V16h10M38 16h10v10M48 38v10H38M26 48H16V38\" fill=\"none\" stroke=\"#5CCFD9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"6\" fill=\"#5CCFD9\"/></svg>"};
 /* Erick Torres López — portafolio: voz de bienvenida, medios y movimiento */
 (function () {
   'use strict';
@@ -644,4 +645,178 @@
       });
     }, { threshold: 0.35 }).observe(v);
   } else { visible = true; jugar(); }
+})();
+
+/* Asistente AEDIF: respuestas al instante, sin servicios externos */
+(function () {
+  'use strict';
+  var CFG = window.AEDIF_BOT_CFG; if (!CFG) return;
+  var lang = (document.documentElement.lang || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+  var C = CFG.bot[lang], R = CFG.rutas[lang];
+  var raiz = (document.body.getAttribute('data-medios') || 'assets/media/').replace(/assets\/media\/$/, '');
+  var enInicio = !!document.querySelector('main > section[data-panel]');
+  var movil = window.matchMedia('(max-width: 600px)');
+  var temas = [];
+  function ruta(t) {
+    if (t.charAt(0) === '#') return enInicio ? t : raiz + R.home + t;
+    if (t.indexOf('p:') === 0) return raiz + R[t.slice(2)];
+    return null;
+  }
+  function norm(x) { return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,;:()"']/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rico(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function guardar(k, v) { try { localStorage.setItem('aedif-bot-' + k, JSON.stringify(v)); } catch (e) {} }
+  function leer(k) { try { return JSON.parse(localStorage.getItem('aedif-bot-' + k)); } catch (e) { return null; } }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  // ---------- estructura ----------
+  var lanz = el('button', 'bot-lanzar', CFG.marca + '<span class="bot-anillo" aria-hidden="true"></span>');
+  lanz.type = 'button'; lanz.setAttribute('aria-label', C.lanzador); lanz.setAttribute('aria-expanded', 'false');
+  var burb = el('div', 'bot-burbuja', '<span>' + esc(C.burbuja) + '</span><button type="button" aria-label="' + esc(C.cerrar) + '">×</button>');
+  var panel = el('div', 'bot');
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', C.titulo); panel.hidden = true;
+  panel.innerHTML =
+    '<span class="bot-asa" aria-hidden="true"></span>' +
+    '<div class="bot-cab"><span class="bot-av">' + CFG.marca + '</span><div class="bot-tit"><b>' + esc(C.titulo) + '</b><small><i></i>' + esc(C.estado) + '</small></div>' +
+    '<button type="button" class="bot-b bot-re" title="' + esc(C.reiniciar) + '" aria-label="' + esc(C.reiniciar) + '"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>' +
+    '<button type="button" class="bot-b bot-max" title="' + esc(C.agrandar) + '" aria-label="' + esc(C.agrandar) + '"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>' +
+    '<button type="button" class="bot-b bot-x" title="' + esc(C.cerrar) + '" aria-label="' + esc(C.cerrar) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<div class="bot-msgs" aria-live="polite"></div>' +
+    '<form class="bot-entrada" autocomplete="off"><input type="text" maxlength="300" aria-label="' + esc(C.placeholder) + '" placeholder="' + esc(C.placeholder) + '">' +
+    '<button type="submit" aria-label="' + esc(C.enviar) + '"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button></form>' +
+    '<p class="bot-nota">' + esc(C.nota) + '</p>';
+  document.body.appendChild(panel); document.body.appendChild(burb); document.body.appendChild(lanz);
+  var msgs = panel.querySelector('.bot-msgs'), entrada = panel.querySelector('.bot-entrada'), inp = entrada.querySelector('input');
+
+  // ---------- mensajes ----------
+  function bajar() { msgs.scrollTop = msgs.scrollHeight; }
+  function decir(html, chips, extra) {
+    var escribe = el('div', 'msg de-bot escribiendo', '<i></i><i></i><i></i>');
+    msgs.appendChild(escribe); bajar();
+    setTimeout(function () {
+      escribe.remove();
+      var m = el('div', 'msg de-bot', html); msgs.appendChild(m);
+      if (extra) m.appendChild(extra);
+      if (chips && chips.length) {
+        var c = el('div', 'bot-chips');
+        chips.forEach(function (ch) { var b = el('button', 'bot-chip' + (ch[2] ? ' ' + ch[2] : ''), esc(ch[0])); b.type = 'button'; b.addEventListener('click', ch[1]); c.appendChild(b); });
+        msgs.appendChild(c);
+      }
+      bajar();
+    }, 380);
+  }
+  function yo(txt) { msgs.appendChild(el('div', 'msg yo', esc(txt))); bajar(); }
+  function chipsMenu() { return C.menu.map(function (m) { return [m[0], function () { yo(m[0]); if (m[1] === 'contacto') formulario(''); else responder(intencion(m[1])); }, m[1] === 'contacto' ? 'pri' : '']; }); }
+  function intencion(id) { for (var i = 0; i < C.intenciones.length; i++) if (C.intenciones[i].id === id) return C.intenciones[i]; return null; }
+  function accion(a) {
+    var t = a[1];
+    if (t.indexOf('form') === 0) return [a[0], function () { formulario(t.indexOf(':') > 0 ? t.slice(5) : ''); }, 'pri'];
+    var u = ruta(t);
+    return [a[0], function () {
+      if (t.charAt(0) === '#' && enInicio) { location.hash = t.slice(1); if (movil.matches) cerrar(); }
+      else location.href = u;
+    }, 'ir'];
+  }
+  function responder(it) {
+    if (!it) { decir(rico(C.no_se), [[C.menu[C.menu.length - 1][0], function () { formulario(''); }, 'pri']].concat(chipsMenu().slice(0, -1))); return; }
+    if (temas.indexOf(it.id) < 0 && it.id !== 'saludo' && it.id !== 'gracias') temas.push(it.id);
+    var ch = (it.a || []).map(accion);
+    if (it.menu) ch = ch.concat(chipsMenu());
+    decir(rico(it.r), ch);
+    if (!it.menu) setTimeout(function () { decir(esc(C.otra), chipsMenu()); }, 900);
+  }
+  function entender(txt) {
+    var n = ' ' + norm(txt) + ' ', mejor = null, pts = 0;
+    C.intenciones.forEach(function (it) {
+      var p = 0;
+      it.k.forEach(function (k) { var kk = norm(k); if (kk && n.indexOf(kk.length <= 3 ? ' ' + kk + ' ' : kk) >= 0) p += kk.length; });
+      if (p > pts) { pts = p; mejor = it; }
+    });
+    return mejor;
+  }
+  entrada.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = inp.value.trim(); if (!t) return;
+    inp.value = ''; yo(t); responder(entender(t));
+  });
+
+  // ---------- formulario de contacto dentro del chat ----------
+  function formulario(pre) {
+    var f = el('form', 'bot-form');
+    f.method = 'POST'; f.action = CFG.form; f.noValidate = true;
+    var nombres = temas.map(function (id) { var m = C.menu.filter(function (x) { return x[1] === id; })[0]; return m ? m[0] : id; }).join(', ');
+    f.innerHTML =
+      '<p>' + esc(C.form_t) + '</p>' +
+      '<label><span>' + esc(C.f_nombre) + '</span><input name="Nombre" type="text" maxlength="120" required></label>' +
+      '<label><span>' + esc(C.f_email) + '</span><input name="email" type="email" maxlength="160" required></label>' +
+      '<label><span>' + esc(C.f_msj) + '</span><textarea name="Mensaje" rows="3" maxlength="1500" required></textarea></label>' +
+      '<input type="hidden" name="_subject" value="' + esc(C.f_asunto) + '">' +
+      '<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">' +
+      '<input type="hidden" name="_next" value="' + esc(CFG.base + R.home + '?consulta=1') + '">' +
+      '<input type="hidden" name="' + esc(C.temas) + '" value="' + esc(nombres || '—') + '">' +
+      '<input type="hidden" name="Página" value="' + esc(location.pathname) + '">' +
+      '<input type="text" name="_honey" class="bot-miel" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="bot-err" role="alert"></p>' +
+      '<div class="bot-form-acc"><button type="submit" class="bot-chip pri">' + esc(C.f_enviar) + '</button><button type="button" class="bot-chip bot-cancel">' + esc(C.f_cancelar) + '</button></div>';
+    f.querySelector('textarea').value = pre || '';
+    f.addEventListener('input', function () { f.querySelector('.bot-err').textContent = ''; });
+    f.addEventListener('submit', function (e) {
+      var n = f.elements.Nombre.value.trim(), m = f.elements.email.value.trim(), t = f.elements.Mensaje.value.trim();
+      if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) || t.length < 3) { e.preventDefault(); f.querySelector('.bot-err').textContent = C.f_err; return; }
+    });
+    f.querySelector('.bot-cancel').addEventListener('click', function () { f.parentNode.remove(); decir(esc(C.otra), chipsMenu()); });
+    decir('', null, f);
+    setTimeout(function () { var x = f.querySelector('input[name=Nombre]'); if (x) x.focus(); }, 450);
+  }
+
+  // ---------- abrir, cerrar, mover, agrandar ----------
+  var iniciado = false;
+  function abrir() {
+    panel.hidden = false; lanz.classList.add('abierto'); lanz.setAttribute('aria-expanded', 'true'); burb.classList.remove('ver');
+    if (!movil.matches) { var g = leer('geo'); if (g) aplicar(g); }
+    if (!iniciado) { iniciado = true; decir(rico(C.hola), chipsMenu()); }
+    setTimeout(function () { inp.focus(); }, 50);
+  }
+  function cerrar() { panel.hidden = true; lanz.classList.remove('abierto'); lanz.setAttribute('aria-expanded', 'false'); lanz.focus(); }
+  lanz.addEventListener('click', function () { if (panel.hidden) abrir(); else cerrar(); });
+  panel.querySelector('.bot-x').addEventListener('click', cerrar);
+  panel.querySelector('.bot-re').addEventListener('click', function () { msgs.innerHTML = ''; temas = []; decir(rico(C.hola), chipsMenu()); });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  burb.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); burb.classList.remove('ver'); });
+  burb.querySelector('span').addEventListener('click', abrir);
+  try { if (!sessionStorage.getItem('aedif-bot-burbuja')) setTimeout(function () { if (panel.hidden) { burb.classList.add('ver'); try { sessionStorage.setItem('aedif-bot-burbuja', '1'); } catch (e) {} } }, 7000); } catch (e) {}
+
+  function geo() { var r = panel.getBoundingClientRect(); return { r: innerWidth - r.right, b: innerHeight - r.bottom, w: r.width, h: r.height }; }
+  function aplicar(g) {
+    var w = Math.max(320, Math.min(g.w, innerWidth - 24)), h = Math.max(380, Math.min(g.h, innerHeight - 24));
+    var r = Math.max(8, Math.min(g.r, innerWidth - w - 8)), b = Math.max(8, Math.min(g.b, innerHeight - h - 8));
+    panel.style.width = w + 'px'; panel.style.height = h + 'px'; panel.style.right = r + 'px'; panel.style.bottom = b + 'px';
+  }
+  function arrastre(zona, fn) {
+    zona.addEventListener('pointerdown', function (e) {
+      if (movil.matches || e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault(); var g0 = geo(), x0 = e.clientX, y0 = e.clientY; panel.classList.add('moviendo');
+      function mov(ev) { aplicar(fn(g0, ev.clientX - x0, ev.clientY - y0)); }
+      function fin() { panel.classList.remove('moviendo'); removeEventListener('pointermove', mov); removeEventListener('pointerup', fin); guardar('geo', geo()); }
+      addEventListener('pointermove', mov); addEventListener('pointerup', fin);
+    });
+  }
+  arrastre(panel.querySelector('.bot-cab'), function (g, dx, dy) { return { r: g.r - dx, b: g.b - dy, w: g.w, h: g.h }; });
+  arrastre(panel.querySelector('.bot-asa'), function (g, dx, dy) { return { r: g.r, b: g.b, w: g.w - dx, h: g.h - dy }; });
+  var previo = null;
+  panel.querySelector('.bot-max').addEventListener('click', function () {
+    if (movil.matches) return;
+    if (previo) { aplicar(previo); previo = null; panel.classList.remove('grande'); }
+    else { previo = geo(); aplicar({ r: 24, b: 24, w: Math.min(880, innerWidth - 48), h: Math.min(760, innerHeight - 48) }); panel.classList.add('grande'); }
+    guardar('geo', geo());
+  });
+
+  // vuelta después de enviar el formulario
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('consulta') === '1') {
+      history.replaceState(null, '', location.pathname + location.hash);
+      iniciado = true; abrir(); decir(rico(C.f_ok), chipsMenu());
+    }
+  } catch (e) {}
 })();
