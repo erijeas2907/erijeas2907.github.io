@@ -41,7 +41,13 @@
     next: '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     reloj: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
     google: '<path fill="#4285F4" d="M21.6 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.4a4.62 4.62 0 0 1-2 3.03v2.5h3.24c1.9-1.75 2.96-4.33 2.96-7.34Z"/><path fill="#34A853" d="M12 22c2.7 0 4.98-.9 6.64-2.43l-3.24-2.5c-.9.6-2.05.95-3.4.95-2.6 0-4.81-1.76-5.6-4.12H3.07v2.58A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.52H3.07a10 10 0 0 0 0 8.96L6.4 13.9Z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.52L6.4 10.1C7.19 7.74 9.4 5.98 12 5.98Z"/>',
-    ms: '<path fill="#F25022" d="M3 3h8.6v8.6H3z"/><path fill="#7FBA00" d="M12.4 3H21v8.6h-8.6z"/><path fill="#00A4EF" d="M3 12.4h8.6V21H3z"/><path fill="#FFB900" d="M12.4 12.4H21V21h-8.6z"/>'
+    ms: '<path fill="#F25022" d="M3 3h8.6v8.6H3z"/><path fill="#7FBA00" d="M12.4 3H21v8.6h-8.6z"/><path fill="#00A4EF" d="M3 12.4h8.6V21H3z"/><path fill="#FFB900" d="M12.4 12.4H21V21h-8.6z"/>',
+    pausa: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/>',
+    son: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    mudo: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    salir: '<path d="M9 4v5H4M15 4v5h5M15 20v-5h5M9 20v-5H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    atras: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.5 3.5v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.2" font-family="Inter,sans-serif" font-weight="700" fill="currentColor">10</text>',
+    adelante: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.5 3.5v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.2" font-family="Inter,sans-serif" font-weight="700" fill="currentColor">10</text>'
   };
   function api(ruta, datos) {
     var op = { credentials: 'same-origin', headers: { Accept: 'application/json' } };
@@ -239,15 +245,10 @@
       h('aside', { class: 'aula-ficha-lado' }, lado));
   }
 
-  var marcaTimer = null;
+  var marcaTimer = null, limpiarRep = null;
   function reproductor(d, idx, vistas) {
     var c = d.curso, L = d.lecciones, l = L[idx];
     var u = d.usuario || {};
-    var origen = location.origin;
-    var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(l.youtube) + '?rel=0&fs=0&playsinline=1&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(origen);
-    var iframe = h('iframe', { src: src, title: l.titulo, allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', loading: 'eager' });
-    var marca = h('span', { class: 'aula-marca', 'aria-hidden': 'true' }, u.email || '');
-    var marco = h('div', { class: 'aula-rep', id: 'aula-rep' }, iframe, marca);
     var btnVisto = h('button', { type: 'button', class: 'btn btn-sec aula-visto', 'aria-pressed': vistas.has(l.id) ? 'true' : 'false' });
     var lista = h('div', { class: 'aula-lista' });
     var barra = h('div', { class: 'aula-lista-prog' });
@@ -281,17 +282,27 @@
       return x ? h('a', { class: 'btn btn-sec aula-nav ' + cls, href: '#/curso/' + encodeURIComponent(c.id) + '/' + x.id }, cls === 'aula-ant' ? svg(ico) : null, h('span', null, txt), cls === 'aula-sig' ? svg(ico) : null)
         : h('span', { class: 'aula-nav-vacio' });
     }
-    var btnFull = h('button', { type: 'button', class: 'aula-full', 'aria-label': 'Pantalla completa', title: 'Pantalla completa' }, svg(ICO.full));
-    btnFull.addEventListener('click', function () { pantallaCompleta(marco); });
-    marco.appendChild(btnFull);
+    var propio = l.fuente === 'aula';
+    var video = propio ? reproductorPropio(l, u, function () { marcar(true); }) : reproductorYoutube(l, u, function () { marcar(true); });
 
-    // Marca de agua: cambia de lugar cada cierto tiempo
-    if (marcaTimer) clearInterval(marcaTimer);
-    var pos = [[6, 8], [58, 14], [10, 72], [52, 80], [30, 44], [64, 52]], k = 0;
-    function mover() { var p = pos[k++ % pos.length]; marca.style.left = p[0] + '%'; marca.style.top = p[1] + '%'; }
-    mover(); marcaTimer = setInterval(mover, 20000);
+    setTimeout(pintarVisto, 0);
+    arriba();
+    return h('div', { class: 'aula-clase' },
+      h('div', { class: 'aula-clase-main' },
+        h('p', { class: 'kicker' }, c.titulo),
+        video,
+        h('div', { class: 'aula-clase-pie' },
+          h('div', { class: 'aula-clase-t' }, h('span', { class: 'n' }, 'Clase ' + (idx + 1) + ' de ' + L.length), h('h1', null, l.titulo)),
+          btnVisto),
+        h('div', { class: 'aula-clase-nav' }, navBtn(prev, 'Anterior', ICO.prev, 'aula-ant'), navBtn(next, 'Siguiente', ICO.next, 'aula-sig')),
+        h('p', { class: 'aula-nota' }, propio ? 'Tu correo aparece sobre el video como marca de agua: el contenido es de uso personal.' : 'Esta clase está vinculada a tu correo: el contenido es de uso personal.')),
+      h('aside', { class: 'aula-clase-lado card' }, h('p', { class: 'kicker' }, 'Contenido'), barra, lista));
+  }
 
-    // Marcar como vista al terminar el video (mensajes del reproductor de YouTube)
+  // YouTube: su reproductor no admite capas encima (políticas de YouTube), así que la marca va debajo.
+  function reproductorYoutube(l, u, alTerminar) {
+    var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(l.youtube) + '?rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    var iframe = h('iframe', { src: src, title: l.titulo, allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', loading: 'eager' });
     iframe.addEventListener('load', function () {
       try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) { /* sin acceso */ }
     });
@@ -300,21 +311,150 @@
       var dd; try { dd = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch (e) { return; }
       if (!dd) return;
       var st = dd.event === 'onStateChange' ? dd.info : (dd.event === 'infoDelivery' && dd.info ? dd.info.playerState : null);
-      if (st === 0) marcar(true);
+      if (st === 0) alTerminar();
     };
+    return h('div', { class: 'aula-rep-env aula-rep-env-yt' },
+      h('div', { class: 'aula-rep aula-rep-yt', id: 'aula-rep' }, iframe),
+      h('p', { class: 'aula-franja' }, svg(ICO.lock), h('span', null, 'Clase para ', h('b', null, u.email || ''), ' · uso personal')));
+  }
 
-    setTimeout(pintarVisto, 0);
-    arriba();
-    return h('div', { class: 'aula-clase' },
-      h('div', { class: 'aula-clase-main' },
-        h('p', { class: 'kicker' }, c.titulo),
-        marco,
-        h('div', { class: 'aula-clase-pie' },
-          h('div', { class: 'aula-clase-t' }, h('span', { class: 'n' }, 'Clase ' + (idx + 1) + ' de ' + L.length), h('h1', null, l.titulo)),
-          btnVisto),
-        h('div', { class: 'aula-clase-nav' }, navBtn(prev, 'Anterior', ICO.prev, 'aula-ant'), navBtn(next, 'Siguiente', ICO.next, 'aula-sig')),
-        h('p', { class: 'aula-nota' }, 'Tu correo aparece sobre el video como marca de agua: el contenido es de uso personal.')),
-      h('aside', { class: 'aula-clase-lado card' }, h('p', { class: 'kicker' }, 'Contenido'), barra, lista));
+  function tiempo(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (hh ? hh + ':' + String(mm).padStart(2, '0') : mm) + ':' + String(ss).padStart(2, '0');
+  }
+  function guardado(clave, valor) {
+    try { if (valor === undefined) return parseFloat(localStorage.getItem(clave)) || 0; if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, String(valor)); } catch (e) { /* sin almacenamiento */ }
+    return 0;
+  }
+
+  // Reproductor propio: el video llega desde el aula con la sesión del alumno, sin enlace a la vista.
+  function reproductorPropio(l, u, alTerminar) {
+    var v = h('video', { class: 'aula-video', src: '/api/video/' + encodeURIComponent(l.id), preload: 'metadata', playsinline: true, 'webkit-playsinline': true,
+      controlslist: 'nodownload noplaybackrate noremoteplayback', disablepictureinpicture: true, disableremoteplayback: true, 'aria-label': l.titulo });
+    var marca = h('span', { class: 'aula-marca', 'aria-hidden': 'true' }, u.email || '');
+    var grande = h('button', { type: 'button', class: 'aula-play-grande', 'aria-label': 'Reproducir' }, svg(ICO.play));
+    var carga = h('span', { class: 'aula-rep-carga', 'aria-hidden': 'true' }, h('span', { class: 'aula-spin' }));
+    var aviso = h('div', { class: 'aula-rep-error', hidden: true, role: 'alert' }, h('p', null, 'No pudimos cargar esta clase. Revisa tu conexión.'),
+      h('button', { type: 'button', class: 'btn btn-sec aula-mini', onclick: function () { aviso.hidden = true; var t = v.currentTime; v.load(); v.currentTime = t; v.play().catch(function () {}); } }, 'Reintentar'));
+    var retomo = h('span', { class: 'aula-retomo', 'aria-live': 'polite' });
+    var seek = h('input', { type: 'range', class: 'aula-seek', min: '0', max: '1000', step: '1', value: '0', 'aria-label': 'Avance de la clase', 'aria-valuetext': '0:00' });
+    var bPlay = h('button', { type: 'button', class: 'aula-c', 'aria-label': 'Reproducir', title: 'Reproducir (espacio)' }, svg(ICO.play));
+    var bAtras = h('button', { type: 'button', class: 'aula-c aula-c-salto', 'aria-label': 'Retroceder 10 segundos', title: 'Retroceder 10 s (J)' }, svg(ICO.atras));
+    var bAdel = h('button', { type: 'button', class: 'aula-c aula-c-salto', 'aria-label': 'Adelantar 10 segundos', title: 'Adelantar 10 s (L)' }, svg(ICO.adelante));
+    var bSon = h('button', { type: 'button', class: 'aula-c', 'aria-label': 'Silenciar', title: 'Silenciar (M)' }, svg(ICO.son));
+    var vol = h('input', { type: 'range', class: 'aula-vol', min: '0', max: '1', step: '0.05', value: '1', 'aria-label': 'Volumen' });
+    var reloj = h('span', { class: 'aula-tiempo' }, '0:00 / 0:00');
+    var VEL = [1, 1.25, 1.5, 1.75, 2, 0.75], vi = 0;
+    var bVel = h('button', { type: 'button', class: 'aula-c aula-c-vel', 'aria-label': 'Velocidad 1×', title: 'Velocidad' }, '1×');
+    var bFull = h('button', { type: 'button', class: 'aula-c', 'aria-label': 'Pantalla completa', title: 'Pantalla completa (F)' }, svg(ICO.full));
+    var ctrl = h('div', { class: 'aula-ctrl' }, seek,
+      h('div', { class: 'aula-ctrl-fila' }, bPlay, bAtras, bAdel, h('span', { class: 'aula-son' }, bSon, vol), reloj, h('span', { class: 'aula-ctrl-esp' }), bVel, bFull));
+    var marco = h('div', { class: 'aula-rep aula-rep-propio pausado', id: 'aula-rep', tabindex: '0', 'aria-label': 'Reproductor de la clase' }, v, marca, carga, grande, retomo, aviso, ctrl);
+    var claveRet = 'aedif-pos-' + l.id;
+
+    function icono(btn, ico) { btn.textContent = ''; agregar(btn, svg(ico)); }
+    function alternar() { if (v.paused || v.ended) v.play().catch(function () {}); else v.pause(); }
+    function saltar(s) { if (isFinite(v.duration)) v.currentTime = Math.min(Math.max(0, v.currentTime + s), v.duration); mostrar(); }
+    function pintarTiempo() {
+      var dur = isFinite(v.duration) ? v.duration : 0;
+      var pct = dur ? v.currentTime / dur * 100 : 0;
+      if (!arrastrando) seek.value = String(Math.round(pct * 10));
+      seek.setAttribute('aria-valuetext', tiempo(v.currentTime) + ' de ' + tiempo(dur));
+      var buf = 0;
+      try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 0.5) buf = Math.max(buf, v.buffered.end(i)); } catch (e) { /* sin datos */ }
+      marco.style.setProperty('--avance', pct + '%');
+      marco.style.setProperty('--cargado', (dur ? buf / dur * 100 : 0) + '%');
+      reloj.textContent = tiempo(v.currentTime) + ' / ' + tiempo(dur);
+    }
+    var arrastrando = false;
+    seek.addEventListener('input', function () {
+      arrastrando = true;
+      if (isFinite(v.duration)) { v.currentTime = seek.value / 1000 * v.duration; marco.style.setProperty('--avance', seek.value / 10 + '%'); }
+    });
+    seek.addEventListener('change', function () { arrastrando = false; });
+    vol.addEventListener('input', function () { v.volume = parseFloat(vol.value); v.muted = v.volume === 0; });
+    bSon.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.volume === 0) { v.volume = 0.6; vol.value = '0.6'; } });
+    v.addEventListener('volumechange', function () {
+      var mudo = v.muted || v.volume === 0;
+      icono(bSon, mudo ? ICO.mudo : ICO.son);
+      bSon.setAttribute('aria-label', mudo ? 'Activar sonido' : 'Silenciar');
+      vol.value = String(v.muted ? 0 : v.volume);
+    });
+    bPlay.addEventListener('click', alternar);
+    grande.addEventListener('click', alternar);
+    v.addEventListener('click', alternar);
+    v.addEventListener('dblclick', function () { pantallaCompleta(marco); });
+    bAtras.addEventListener('click', function () { saltar(-10); });
+    bAdel.addEventListener('click', function () { saltar(10); });
+    bVel.addEventListener('click', function () {
+      vi = (vi + 1) % VEL.length; v.playbackRate = VEL[vi];
+      bVel.textContent = String(VEL[vi]).replace('.', ',') + '×'; bVel.setAttribute('aria-label', 'Velocidad ' + bVel.textContent);
+    });
+    bFull.addEventListener('click', function () { pantallaCompleta(marco); });
+    marco.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    v.addEventListener('play', function () { marco.classList.remove('pausado', 'fin'); icono(bPlay, ICO.pausa); bPlay.setAttribute('aria-label', 'Pausar'); ocultarLuego(); });
+    v.addEventListener('pause', function () { marco.classList.add('pausado'); icono(bPlay, ICO.play); bPlay.setAttribute('aria-label', 'Reproducir'); mostrar(); if (v.currentTime > 5) guardado(claveRet, v.currentTime); });
+    v.addEventListener('waiting', function () { marco.classList.add('esperando'); });
+    v.addEventListener('playing', function () { marco.classList.remove('esperando'); });
+    v.addEventListener('canplay', function () { marco.classList.remove('esperando'); });
+    v.addEventListener('timeupdate', function () { pintarTiempo(); if (Math.floor(v.currentTime) % 5 === 0 && v.currentTime > 5) guardado(claveRet, v.currentTime); });
+    v.addEventListener('progress', pintarTiempo);
+    v.addEventListener('loadedmetadata', function () {
+      var t = guardado(claveRet);
+      if (t > 10 && t < v.duration - 15) { v.currentTime = t; retomo.textContent = 'Continúas en ' + tiempo(t); marco.classList.add('retomado'); setTimeout(function () { marco.classList.remove('retomado'); }, 3500); }
+      pintarTiempo();
+    });
+    v.addEventListener('ended', function () { marco.classList.add('fin'); guardado(claveRet, null); alTerminar(); });
+    v.addEventListener('error', function () { if (v.error) { marco.classList.remove('esperando'); aviso.hidden = false; } });
+
+    // Controles: se ocultan solos mientras la clase avanza
+    var tOcultar = null;
+    function mostrar() { marco.classList.remove('quieto'); ocultarLuego(); }
+    function ocultarLuego() { clearTimeout(tOcultar); tOcultar = setTimeout(function () { if (!v.paused && !marco.contains(document.activeElement && document.activeElement !== marco ? document.activeElement : null)) marco.classList.add('quieto'); }, 2600); }
+    marco.addEventListener('mousemove', mostrar);
+    marco.addEventListener('touchstart', mostrar, { passive: true });
+    marco.addEventListener('focusin', mostrar);
+    marco.addEventListener('keydown', function (e) {
+      var t = e.target, enRango = t && t.tagName === 'INPUT';
+      var k = e.key;
+      if ((k === ' ' || k === 'Enter') && t && t.tagName === 'BUTTON') return;
+      if (enRango && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown' || k === 'Home' || k === 'End')) return;
+      var hecho = true;
+      if (k === ' ' || k === 'k' || k === 'K') alternar();
+      else if (k === 'ArrowLeft') saltar(-5);
+      else if (k === 'ArrowRight') saltar(5);
+      else if (k === 'j' || k === 'J') saltar(-10);
+      else if (k === 'l' || k === 'L') saltar(10);
+      else if (k === 'm' || k === 'M') bSon.click();
+      else if (k === 'f' || k === 'F') pantallaCompleta(marco);
+      else if (k === 'ArrowUp') { v.volume = Math.min(1, v.volume + 0.1); v.muted = false; }
+      else if (k === 'ArrowDown') { v.volume = Math.max(0, v.volume - 0.1); }
+      else hecho = false;
+      if (hecho) { e.preventDefault(); mostrar(); }
+    });
+    function alCambiarFull() {
+      var on = (document.fullscreenElement || document.webkitFullscreenElement) === marco || marco.classList.contains('cine');
+      icono(bFull, on ? ICO.salir : ICO.full);
+      bFull.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa');
+    }
+    document.addEventListener('fullscreenchange', alCambiarFull);
+    document.addEventListener('webkitfullscreenchange', alCambiarFull);
+
+    // Marca de agua: cambia de lugar cada cierto tiempo
+    if (marcaTimer) clearInterval(marcaTimer);
+    var pos = [[6, 8], [58, 14], [10, 66], [52, 70], [30, 40], [64, 48]], k = 0;
+    function mover() { var p = pos[k++ % pos.length]; marca.style.left = p[0] + '%'; marca.style.top = p[1] + '%'; }
+    mover(); marcaTimer = setInterval(mover, 20000);
+
+    limpiarRep = function () {
+      clearTimeout(tOcultar);
+      document.removeEventListener('fullscreenchange', alCambiarFull);
+      document.removeEventListener('webkitfullscreenchange', alCambiarFull);
+      try { if (v.currentTime > 5 && !v.ended) guardado(claveRet, v.currentTime); v.pause(); v.removeAttribute('src'); v.load(); } catch (e) { /* ya no está */ }
+    };
+    var esq = ['tl', 'tr', 'bl', 'br'].map(function (p) { return h('span', { class: 'aula-esq ' + p, 'aria-hidden': 'true' }); });
+    return h('div', { class: 'aula-rep-env aula-rep-env-propio' }, marco, esq);
   }
   var escuchaYT = null;
   window.addEventListener('message', function (ev) { if (escuchaYT) escuchaYT(ev); });
@@ -323,15 +463,17 @@
     var doc = document;
     var activo = doc.fullscreenElement || doc.webkitFullscreenElement;
     if (activo) { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); return; }
+    if (el.classList.contains('cine')) { salirCine(el); return; }
     var pedir = el.requestFullscreen || el.webkitRequestFullscreen;
     if (pedir) {
-      try { var p = pedir.call(el); if (p && p.catch) p.catch(function () { el.classList.toggle('cine'); }); return; } catch (e) { /* sigue */ }
+      try { var p = pedir.call(el); if (p && p.catch) p.catch(function () { entrarCine(el); }); return; } catch (e) { /* sigue */ }
     }
-    el.classList.toggle('cine');
-    document.body.classList.toggle('aula-cine', el.classList.contains('cine'));
+    entrarCine(el);
   }
+  function entrarCine(el) { el.classList.add('cine'); document.body.classList.add('aula-cine'); el.dispatchEvent(new Event('fullscreenchange', { bubbles: true })); }
+  function salirCine(el) { el.classList.remove('cine'); document.body.classList.remove('aula-cine'); el.dispatchEvent(new Event('fullscreenchange', { bubbles: true })); }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { var c = document.querySelector('.aula-rep.cine'); if (c) { c.classList.remove('cine'); document.body.classList.remove('aula-cine'); } }
+    if (e.key === 'Escape') { var c = document.querySelector('.aula-rep.cine'); if (c) salirCine(c); }
   });
 
   function vistaComprar(id) {
@@ -417,6 +559,7 @@
   }
   function render() {
     escuchaYT = null;
+    if (limpiarRep) { limpiarRep(); limpiarRep = null; }
     if (marcaTimer) { clearInterval(marcaTimer); marcaTimer = null; }
     document.body.classList.remove('aula-cine');
     var r = ruta();
