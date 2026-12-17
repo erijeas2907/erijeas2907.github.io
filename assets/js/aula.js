@@ -77,6 +77,13 @@
     correo: 'Tu cuenta no tiene un correo verificado. Prueba con otra cuenta.'
   };
 
+  function metodos() {
+    var c = estado.config || {};
+    if (c.google && c.microsoft) return 'Google o Microsoft';
+    if (c.microsoft) return 'Microsoft';
+    return 'Google';
+  }
+
   // ---------- piezas ----------
   function botonesAcceso(volver) {
     var c = estado.config || {};
@@ -139,7 +146,7 @@
         h('div', { class: 'aula-intro-txt' },
           h('p', { class: 'kicker' }, 'Aula AEDIF'),
           h('h1', null, 'Aprende BIM y gestión de proyectos ', h('span', { class: 'degradado' }, 'con casos reales')),
-          h('p', { class: 'sub' }, 'Entra con tu cuenta de Google o Microsoft. Tus cursos, tu avance y tus clases quedan en un solo lugar, desde cualquier equipo.')),
+          h('p', { class: 'sub' }, 'Entra con tu cuenta de ' + metodos() + '. Tus cursos, tu avance y tus clases quedan en un solo lugar, desde cualquier equipo.')),
         tarjetaAcceso('Entra a tu aula', null, '#/')));
     } else {
       bloques.push(h('div', { class: 'aula-bienvenida' },

@@ -110,17 +110,22 @@ async function cuerpo(req) {
 
 // ---------- configuración ----------
 function base(env, url) { return (env.BASE_URL || url.origin).replace(/\/+$/, ''); }
+// Limpia valores pegados con espacios, comillas, «http://» o «/» al final.
+const valor = (v) => String(v == null ? '' : v).trim().replace(/^['"]+|['"]+$/g, '').trim();
+const idCliente = (v) => valor(v).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
 function proveedores(env) {
+  const gId = idCliente(env.GOOGLE_CLIENT_ID), gSec = valor(env.GOOGLE_CLIENT_SECRET);
+  const mId = idCliente(env.MS_CLIENT_ID), mSec = valor(env.MS_CLIENT_SECRET);
   return {
-    google: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? {
-      nombre: 'Google', id: env.GOOGLE_CLIENT_ID, secreto: env.GOOGLE_CLIENT_SECRET,
+    google: gId && gSec ? {
+      nombre: 'Google', id: gId, secreto: gSec,
       auth: env.GOOGLE_AUTH_URL || 'https://accounts.google.com/o/oauth2/v2/auth',
       token: env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token',
       extra: { prompt: 'select_account' }, scopeEnToken: false,
       correo: (c) => (['https://accounts.google.com', 'accounts.google.com'].includes(c.iss) && (c.email_verified === true || c.email_verified === 'true')) ? c.email : null,
     } : null,
-    microsoft: env.MS_CLIENT_ID && env.MS_CLIENT_SECRET ? {
-      nombre: 'Microsoft', id: env.MS_CLIENT_ID, secreto: env.MS_CLIENT_SECRET,
+    microsoft: mId && mSec ? {
+      nombre: 'Microsoft', id: mId, secreto: mSec,
       auth: env.MS_AUTH_URL || 'https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize',
       token: env.MS_TOKEN_URL || 'https://login.microsoftonline.com/consumers/oauth2/v2.0/token',
       extra: { prompt: 'select_account', response_mode: 'query' }, scopeEnToken: true,
