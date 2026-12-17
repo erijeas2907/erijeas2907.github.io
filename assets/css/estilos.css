@@ -886,3 +886,42 @@ body.aula-cine{overflow:hidden}
 .panel-toast.on{opacity:1;transform:translate(-50%,0)}
 .panel-toast.error{border-color:rgba(255,120,120,.6);color:#FFD9D9}
 @media (max-width:900px){.panel-cursos-grid,.panel-ajustes{grid-template-columns:1fr}}
+
+/* Páginas legales y enlaces del pie */
+.pie-legal{display:inline-flex;gap:16px}
+.pie-legal a{color:#9FB0BC;text-decoration:none}
+.pie-legal a:hover{color:#fff;text-decoration:underline}
+.aula-privacidad a{color:var(--acento)}
+.legal-main{padding:clamp(28px,5vw,56px) 0 clamp(56px,7vw,88px)}
+.legal{display:grid;grid-template-columns:240px minmax(0,760px);gap:48px;align-items:start}
+.legal-indice{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px}
+.legal-indice ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--linea)}
+.legal-indice a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--suave);text-decoration:none;font-size:14px;line-height:1.35}
+.legal-indice a:hover{color:#fff;border-left-color:var(--acento)}
+.legal-otro{font-size:13.5px;color:var(--tenue);margin-top:6px}
+.legal-indice .legal-otro a{display:inline;padding:0;margin:0;border:0;color:var(--acento)}
+.legal-doc{display:flex;flex-direction:column;gap:14px;min-width:0}
+.legal-doc h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em}
+.legal-fecha{font:500 13px 'JetBrains Mono',monospace;color:var(--tenue)}
+section.legal-sec{padding:0;scroll-margin-top:96px;display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.legal-sec h2{font-size:22px;letter-spacing:-.01em}
+.legal-sec p,.legal-lista li{color:#C9D3DB;font-size:16px;line-height:1.7}
+.legal-sec b{color:#F2F6F9;font-weight:600}
+.legal-sec a{color:var(--acento)}
+.legal-lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.legal-lista li::marker{color:var(--acento)}
+section.legal-form{padding:28px;margin-top:28px}
+.legal-form form{display:flex;flex-direction:column;gap:14px}
+.legal-fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.legal-form label{font-weight:600;font-size:14.5px;color:#E8EDF2}
+.legal-form input,.legal-form select,.legal-form textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(7,10,14,.6);color:#F2F6F9;font:400 15px Inter,system-ui,sans-serif}
+.legal-form textarea{min-height:110px;resize:vertical}
+.legal-form input:focus,.legal-form select:focus,.legal-form textarea:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px rgba(92,207,217,.18)}
+.legal-form small{color:var(--tenue);font-size:13px}
+.legal-form .btn{align-self:flex-start;cursor:pointer;font-family:inherit;font-size:15px}
+.legal-oculto{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
+@media (max-width:900px){.legal{grid-template-columns:1fr;gap:24px}.legal-indice{display:none}.legal-fila{grid-template-columns:1fr}}
+.aula-acepto,.legal-check{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:#C9D3DB;line-height:1.5;cursor:pointer}
+.aula-acepto input,.legal-check input{width:18px;height:18px;min-height:0;padding:0;margin-top:2px;accent-color:var(--acento);flex:none}
+.aula-acepto a{color:var(--acento)}
+.legal-form label.legal-check{font-weight:400}

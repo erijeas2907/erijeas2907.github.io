@@ -303,10 +303,13 @@ async function volver(prov, req, url, env) {
 async function catalogo(req, env, db) {
   const u = await sesion(req, env);
   const admin = esAdmin(u, env);
-  const { results: cursos } = await db.prepare(
+  // Un curso despublicado sigue visible para quien ya tiene acceso (no pierde lo que pagó).
+  const filtro = admin ? '' : (u ? 'WHERE c.publicado = 1 OR c.id IN (SELECT curso_id FROM accesos WHERE email = ?1 AND estado = \'activo\')' : 'WHERE c.publicado = 1');
+  const consulta = db.prepare(
     `SELECT c.id, c.titulo, c.resumen, c.precio, c.moneda, c.publicado,
             (SELECT COUNT(*) FROM lecciones l WHERE l.curso_id = c.id) AS lecciones
-       FROM cursos c ${admin ? '' : 'WHERE c.publicado = 1'} ORDER BY c.orden, c.creado`).all();
+       FROM cursos c ${filtro} ORDER BY c.orden, c.creado`);
+  const { results: cursos } = await (!admin && u ? consulta.bind(u.email) : consulta).all();
   if (u) {
     const acc = await db.prepare('SELECT curso_id FROM accesos WHERE email = ? AND estado = \'activo\'').bind(u.email).all();
     const sol = await db.prepare('SELECT curso_id, estado FROM solicitudes WHERE email = ? ORDER BY id DESC').bind(u.email).all();
@@ -328,8 +331,9 @@ async function curso(req, env, db, id) {
   const u = await sesion(req, env);
   const admin = esAdmin(u, env);
   const c = await db.prepare('SELECT id, titulo, resumen, precio, moneda, publicado FROM cursos WHERE id = ?').bind(id).first();
-  if (!c || (!c.publicado && !admin)) throw new Falla('Este curso no está disponible.', 404);
+  if (!c) throw new Falla('Este curso no está disponible.', 404);
   const acceso = admin || (u ? await tieneAcceso(db, u.email, id) : false);
+  if (!c.publicado && !acceso) throw new Falla('Este curso no está disponible.', 404);
   const { results } = await db.prepare('SELECT id, modulo, titulo, youtube, duracion, orden FROM lecciones WHERE curso_id = ? ORDER BY orden, id').bind(id).all();
   const lecciones = results.map((l) => (acceso ? l : { id: l.id, modulo: l.modulo, titulo: l.titulo, duracion: l.duracion, orden: l.orden }));
   let vistas = [], solicitud = null;

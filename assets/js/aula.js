@@ -87,7 +87,7 @@
     if (!btns.length) return aviso(c.listo === false ? 'El aula se está configurando. Vuelve en unas horas.' : 'El acceso estará disponible muy pronto.', 'info');
     return h('div', { class: 'aula-proveedores' }, btns,
       c.microsoft ? h('small', null, 'Con Microsoft, usa tu cuenta personal (Outlook o Hotmail), no la de tu empresa.') : h('small', null, '¿Usas Outlook o Hotmail? Puedes crear una cuenta de Google con ese mismo correo.'),
-      h('small', { class: 'aula-privacidad' }, 'Solo usamos tu nombre y tu correo para darte acceso a tus cursos.'));
+      h('small', { class: 'aula-privacidad' }, 'Al continuar aceptas los ', h('a', { href: '/terminos/' }, 'Términos de uso'), ' y la ', h('a', { href: '/privacidad/' }, 'Política de privacidad'), '. Solo usamos tu nombre y tu correo para darte acceso a tus cursos.'));
   }
   function tarjetaAcceso(titulo, texto, volver) {
     return h('div', { class: 'card aula-acceso' }, h('p', { class: 'kicker' }, 'Acceso de alumnos'), h('h2', null, titulo), texto ? h('p', { class: 'lead' }, texto) : null, botonesAcceso(volver));
@@ -336,7 +336,8 @@
       var op = h('input', { id: 'pg-op', type: 'text', maxlength: '40', autocomplete: 'off', inputmode: 'text', placeholder: 'Ej.: 12345678' });
       var monto = h('input', { id: 'pg-monto', type: 'text', maxlength: '20', value: Number(c.precio) ? Number(c.precio).toFixed(2) : '' });
       var com = h('textarea', { id: 'pg-com', maxlength: '300', rows: '3', placeholder: 'Opcional: algo que debamos saber sobre tu pago' });
-      [op, monto, com].forEach(function (x) { x.addEventListener('input', function () { err.textContent = ''; }); });
+      var acepto = h('input', { id: 'pg-terminos', type: 'checkbox' });
+      [op, monto, com, acepto].forEach(function (x) { x.addEventListener(x === acepto ? 'change' : 'input', function () { err.textContent = ''; }); });
       var enviar = h('button', { type: 'submit', class: 'btn btn-pri btn-l' }, h('span', { class: 'btn-txt' }, 'Enviar comprobante'));
       var form = h('form', { class: 'card aula-pago-form', novalidate: true },
         h('p', { class: 'kicker' }, 'Paso 2'), h('h2', null, 'Cuéntanos cómo pagaste'),
@@ -344,11 +345,13 @@
         h('div', { class: 'campo' }, h('label', { for: 'pg-op' }, 'Número de operación'), op, h('small', null, 'Aparece en la constancia de Yape, Plin o de tu banco.')),
         h('div', { class: 'campo' }, h('label', { for: 'pg-monto' }, 'Monto pagado'), monto),
         h('div', { class: 'campo' }, h('label', { for: 'pg-com' }, 'Comentario'), com),
+        h('label', { class: 'aula-acepto', for: 'pg-terminos' }, acepto, h('span', null, 'Acepto los ', h('a', { href: '/terminos/', target: '_blank', rel: 'noopener' }, 'Términos de uso'), ' y la ', h('a', { href: '/privacidad/', target: '_blank', rel: 'noopener' }, 'Política de privacidad'), '.')),
         err, enviar);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!medio) { err.textContent = 'Elige el medio de pago.'; return; }
         if (op.value.trim().length < 3) { err.textContent = 'Escribe el número de operación de tu constancia.'; op.focus(); return; }
+        if (!acepto.checked) { err.textContent = 'Para inscribirte, acepta los Términos de uso y la Política de privacidad.'; acepto.focus(); return; }
         enviar.disabled = true; enviar.querySelector('.btn-txt').textContent = 'Enviando…';
         api('solicitud', { curso: c.id, medio: medio, operacion: op.value, monto: monto.value, comentario: com.value }).then(function () {
           avisarAdmin(u, c, medio, op.value, monto.value, com.value);
