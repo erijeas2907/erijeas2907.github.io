@@ -7,3 +7,4 @@ Web de AEDIF: gestión BIM, gestión de proyectos y contratos NEC para infraestr
 
 © AEDIF. VAADE y KREKT: desarrollo y propiedad de Erick Torres López.
 Fuentes Inter, Space Grotesk y JetBrains Mono bajo licencia SIL Open Font License 1.1 (ver `assets/fonts/OFL.txt`).
+ 
