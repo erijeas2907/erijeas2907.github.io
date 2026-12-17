@@ -84,6 +84,14 @@
     return 'Google';
   }
 
+  var CODIGOS = {
+    invalid_client: 'El proveedor no aceptó la clave secreta del cliente: revisa GOOGLE_CLIENT_SECRET en Cloudflare.',
+    unauthorized_client: 'El cliente no está autorizado para este tipo de acceso: revisa que sea de tipo «Aplicación web».',
+    redirect_uri_mismatch: 'La dirección de retorno no coincide con la registrada en el cliente.',
+    invalid_grant: 'El permiso venció antes de usarse. Vuelve a intentarlo.',
+    aud: 'El ID de cliente no coincide: revisa GOOGLE_CLIENT_ID en Cloudflare.'
+  };
+
   // ---------- piezas ----------
   function botonesAcceso(volver) {
     var c = estado.config || {};
@@ -140,7 +148,11 @@
     var q = new URLSearchParams(location.search);
     var err = q.get('error');
     var bloques = [];
-    if (err && ERRORES[err]) bloques.push(aviso(ERRORES[err], 'error'));
+    if (err && ERRORES[err]) {
+      var cod = (q.get('codigo') || '').replace(/[^a-z0-9_]/gi, '').slice(0, 40);
+      var extra = CODIGOS[cod] ? ' ' + CODIGOS[cod] : '';
+      bloques.push(aviso(ERRORES[err] + extra + (cod ? ' (código: ' + cod + ')' : ''), 'error'));
+    }
     if (!u) {
       bloques.push(h('div', { class: 'aula-intro' },
         h('div', { class: 'aula-intro-txt' },

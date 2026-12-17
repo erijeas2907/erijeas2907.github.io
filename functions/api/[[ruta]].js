@@ -284,15 +284,25 @@ async function volver(prov, req, url, env) {
     client_id: p.id, client_secret: p.secreto, code_verifier: oa.v,
   });
   if (p.scopeEnToken) form.set('scope', 'openid email profile');
-  let datos = null;
+  let datos = null, codigo = '';
   try {
     const r = await fetch(p.token, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: form });
-    datos = r.ok ? await r.json() : null;
-    if (!r.ok) console.error('aula token', prov, r.status, await r.text().catch(() => ''));
-  } catch (e) { console.error('aula token', prov, e); }
+    const txt = await r.text();
+    try { datos = JSON.parse(txt); } catch (e) { datos = null; }
+    if (!r.ok) {
+      // Código del proveedor (p. ej. invalid_client, redirect_uri_mismatch): ayuda a corregir la configuración.
+      codigo = (datos && typeof datos.error === 'string' ? datos.error : 'http_' + r.status).replace(/[^a-z0-9_]/gi, '').slice(0, 40);
+      console.error('aula token', prov, r.status, txt.slice(0, 300));
+      datos = null;
+    }
+  } catch (e) { console.error('aula token', prov, e); codigo = 'sin_conexion'; }
+  const fallo = (cod) => redirigir('/aula/?error=proveedor_respuesta&codigo=' + encodeURIComponent(cod), [borrarOa]);
+  if (!datos) return fallo(codigo || 'sin_respuesta');
   // El id_token llega directo del proveedor por HTTPS a cambio del secreto del cliente.
-  const c = datos && cargaJwt(datos.id_token);
-  if (!c || c.aud !== p.id || !(c.exp > ahora() - 60)) return redirigir('/aula/?error=proveedor_respuesta', [borrarOa]);
+  const c = cargaJwt(datos.id_token);
+  if (!c) return fallo('sin_id_token');
+  if (c.aud !== p.id) return fallo('aud');
+  if (!(c.exp > ahora() - 60)) return fallo('exp');
   const correo = normCorreo(p.correo(c) || '');
   if (!correoValido(correo)) return redirigir('/aula/?error=correo', [borrarOa]);
   const nombre = limpio(c.name || c.given_name || correo, 80);
